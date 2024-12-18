@@ -1,0 +1,5 @@
+{
+  "root": "build/web",
+  "https_only": true,
+  "clean_urls": false
+}
