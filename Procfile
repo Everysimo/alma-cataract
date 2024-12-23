@@ -1,1 +1,0 @@
-web: dart pub run dhttpd --host 0.0.0.0 --path build/web --port $PORT
