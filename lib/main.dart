@@ -19,7 +19,7 @@ import 'Utility/ClassStructure/ViewModelFactory.dart';
 import 'Utility/FileSaver/FileSaver.dart';
 
 void main() {
-  SelectedEyeModel selectedEyeModel = SelectedEyeModel(SelectedEye.LEFT);
+  SelectedEyeModel selectedEyeModel = SelectedEyeModel(SelectedEye.RIGHT);
   EyeFormModel leftEyeFormModel = EyeFormModel();
   LoadManufacturersService loadManufacturersService =
       LoadManufacturersService(rootBundle, 'assets/json/lensData.json');

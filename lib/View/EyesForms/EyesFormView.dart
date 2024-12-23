@@ -36,9 +36,9 @@ class EyesFormView extends ViewModelWidget<SelectedEyeViewModel> {
         );
         return isMobile
             ? Center(
-                child: selectedEyeViewModel.selectedEye == SelectedEye.LEFT
-                    ? leftEyeForm
-                    : rightEyeForm,
+                child: selectedEyeViewModel.selectedEye == SelectedEye.RIGHT
+                    ? rightEyeForm
+                    : leftEyeForm,
               )
             : Row(
                 children: [
