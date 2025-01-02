@@ -19,18 +19,14 @@ class _AlmaCalculatorStructureViewState extends State<AlmaCalculatorStructureVie
   @override
   void initState() {
     super.initState();
-    // Mostra il disclaimer all'avvio
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      showDialog(
-        context: context,
-        barrierDismissible: false, // Previene la chiusura accidentale del popup
-        builder: (context) => const DisclaimerWidget(),
-      );
-    });
+    checkDisclaimer(context);
   }
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+
     var isMobile = MediaQuery.of(context).size.width < 600;
     return Scaffold(
       appBar: AppBar(
@@ -80,7 +76,7 @@ class _AlmaCalculatorStructureViewState extends State<AlmaCalculatorStructureVie
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green,
-                    padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                    minimumSize: Size(width * 0.9, height * 0.06),
                   ),
                   child: const Text(
                     'Show References',

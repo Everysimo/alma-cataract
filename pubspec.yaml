@@ -39,6 +39,7 @@ dependencies:
   path_provider: ^2.0.14
   pdf: ^3.11.1
   url_launcher: ^6.1.5
+  shared_preferences: ^2.1.1
 
   dhttpd: ^4.1.0
 

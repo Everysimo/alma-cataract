@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:alma_calculator/Utility/ClassStructure/ViewModelWidget.dart';
 import 'package:alma_calculator/Utility/LoadingValueNotifier.dart';
 import 'package:alma_calculator/View/EyesForms/FormTable/IOLPowerTable.dart';
@@ -8,8 +10,11 @@ import 'package:alma_calculator/ViewModel/ManufacturersViewModel.dart';
 import 'package:alma_calculator/widget/InputFieldGeneric.dart';
 import 'package:alma_calculator/View/DropdownMenu.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'NoDataForCalculationAlert.dart';
+
+final Uri IOLPowerInfoUrl = Uri.parse("https://iolcon.org/lensesTable.php");
 
 class EyeFormWidget
     extends ViewModelWidget2<ManufacturersViewModel, EyeFormViewModel> {
@@ -28,6 +33,8 @@ class EyeFormWidget
       BuildContext context,
       ManufacturersViewModel manufacturersViewModel,
       EyeFormViewModel eyeFormViewModel) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
     return Card(
         margin: const EdgeInsets.all(16.0),
         child: Padding(
@@ -95,19 +102,28 @@ class EyeFormWidget
 
                 const SizedBox(height: 16.0),
 
-                const LinkText(
-                  url: 'https://iolcon.org/lensesTable.php',
-                  child: Text(
-                    "Select one IOL",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.green,
-                      decoration: TextDecoration.underline,
-                    ),
-                    textAlign: TextAlign.center,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center
+                    ,children: [
+                  const Text(
+                      "Select IOL",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.green,
+                      ),
+                      textAlign: TextAlign.center,
                   ),
-                ),
+                  IconButton(
+                    onPressed: () {
+                      launchWebSiteUrl(IOLPowerInfoUrl);
+                    },
+                    tooltip: "IOL Database",
+                    icon: const Icon(Icons.info_outline),
+                    color: Colors.grey,
+                    iconSize: height*0.025,
+                  )
+                ]),
                 const SizedBox(height: 16.0),
 
                 ListenableBuilder(
@@ -217,7 +233,7 @@ class EyeFormWidget
 
                 ElevatedButton(
                   onPressed: () {
-                    if(eyeFormViewModel.tryCalculateResult()) return;
+                    if (eyeFormViewModel.tryCalculateResult()) return;
 
                     showDialog(
                       context: context,
@@ -239,7 +255,14 @@ class EyeFormWidget
   }
 }
 
-
+Future<void> launchWebSiteUrl(Uri siteToLaunch) async {
+  try {
+    await launchUrl(siteToLaunch);
+  }
+  catch (err){
+    log(err.toString());
+  }
+}
 
 /*
 class _EyeFormWidgetState extends State<EyeFormWidget> {

@@ -12,6 +12,9 @@ class PdfGeneratorButton extends ViewModelWidget<PdfViewModel> {
 
   @override
   Widget widgetToBuild(BuildContext context, PdfViewModel viewModel) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+
     return ElevatedButton(
       onPressed: () {
         if(!viewModel.isPdfGenerable())
@@ -25,10 +28,10 @@ class PdfGeneratorButton extends ViewModelWidget<PdfViewModel> {
       },
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.green,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+        minimumSize: Size(width * 0.9, height * 0.06),
       ),
       child: const Text(
-        'Genera PDF',
+        'Generate PDF',
         style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
