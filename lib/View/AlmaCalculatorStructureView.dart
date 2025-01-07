@@ -63,32 +63,6 @@ class _AlmaCalculatorStructureViewState extends State<AlmaCalculatorStructureVie
             const SizedBox(height: 32),
             const PdfGeneratorButton(),
             const SizedBox(height: 16),
-            Builder(
-              builder: (context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        return const ReferencesWidget();
-                      },
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    minimumSize: Size(width * 0.9, height * 0.06),
-                  ),
-                  child: const Text(
-                    'Show References',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                );
-              },
-            ),
           ],
         ),
       ),

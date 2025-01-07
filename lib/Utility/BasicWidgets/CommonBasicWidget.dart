@@ -1,3 +1,4 @@
+import 'package:alma_calculator/utils/colors.dart';
 import 'package:flutter/material.dart';
 
 abstract class CommonButton extends StatefulWidget {
@@ -32,4 +33,35 @@ class _CommonButtonState extends State<CommonButton> {
       child: Text(widget.title, style: textTheme.displaySmall),
     );
   }
+}
+
+TextField CustomWhiteTextField(TextTheme textTheme,
+    TextEditingController controller, String hintText, bool readonly, IconData icon,Function(String)? onChanged) {
+  return TextField(
+    readOnly: readonly,
+    controller: controller,
+    onChanged: onChanged,
+    decoration: InputDecoration(
+      prefixIcon: Icon(icon,color: green,),
+        hintText: hintText,
+        hintStyle: textTheme.bodySmall!.copyWith(color: Colors.black),
+        fillColor: white,
+        filled: true,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: BorderSide(color: Colors.white),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: BorderSide(color: Colors.green),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: BorderSide(color: Colors.grey),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: BorderSide(color: Colors.green),
+        )),
+  );
 }
