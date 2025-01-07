@@ -92,6 +92,68 @@ class _DisclaimerWidgetState extends State<DisclaimerWidget> {
                 ),
               ),
               const SizedBox(height: 16),
+              Center( // Centra il blocco
+                  child: Column(
+                    children: [
+                      Text(
+                        'To contact ALMA developers:',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14.0,
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Prof. Nicola Rosa ',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text: '(nrosa@unisa.it)',
+                              style: TextStyle(color: Colors.blue),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: 4),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Prof. Maddalena De Bernardo ',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text: '(mdebernardo@unisa.it)',
+                              style: TextStyle(color: Colors.blue),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: 4),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Dr. Ferdinando Cione ',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text: '(fcione@unisa.it)',
+                              style: TextStyle(color: Colors.blue),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 16),
               Padding(
                   padding: EdgeInsets.symmetric(horizontal: width*0.05, vertical: height*0.02),
                 child: Row(
