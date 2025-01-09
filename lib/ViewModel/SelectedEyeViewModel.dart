@@ -25,6 +25,12 @@ class SelectedEyeViewModel extends ViewModel {
   void changeEye(SelectedEye eye) {
     _selectedEyeModel.selectedEye.value = eye;
   }
+
+  int get selectedEyeIndex => _selectedEyeModel.selectedEye.value == SelectedEye.LEFT ? 0 : 1;
+
+  void changeEyeByIndex(int index) {
+    _selectedEyeModel.selectedEye.value = index == 0 ? SelectedEye.LEFT : SelectedEye.RIGHT;
+  }
 }
 
 class SelectedEyeViewModelFactory extends ViewModelFactory<SelectedEyeViewModel> {

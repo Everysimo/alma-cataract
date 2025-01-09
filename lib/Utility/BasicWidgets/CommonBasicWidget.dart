@@ -53,7 +53,7 @@ TextField CustomWhiteTextField(TextTheme textTheme,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5),
-          borderSide: BorderSide(color: Colors.green),
+          borderSide: BorderSide(color: Colors.lightGreen),
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5),

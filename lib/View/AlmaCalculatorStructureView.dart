@@ -3,6 +3,7 @@ import 'package:alma_calculator/View/Drawer/AlmaAppDrawerView.dart';
 import 'package:alma_calculator/View/PatientInformationView.dart';
 import 'package:alma_calculator/View/References/ReferencesWidget.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'Disclaimer/DisclaimerWidget.dart';
 import 'EyesForms/EyesFormView.dart';
@@ -30,13 +31,44 @@ class _AlmaCalculatorStructureViewState extends State<AlmaCalculatorStructureVie
     var isMobile = MediaQuery.of(context).size.width < 600;
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'IOL Power Calculation',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+        title: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const Text(
+              'ALMACATARACT',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Text(
+                  'powered by ',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                InkWell(
+                  onTap: () => launch('https://www.commigo.it/'),
+                  child: const Text(
+                    'Commigo SRL',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.yellow,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
         backgroundColor: Colors.green,
         centerTitle: true,

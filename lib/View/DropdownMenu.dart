@@ -16,27 +16,32 @@ class DropdownMenuAlma extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isSmallScreen = MediaQuery.of(context).size.width < 976;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Align(
-          alignment: Alignment.center,
+          alignment: Alignment.centerLeft,
           child: Text(
             label,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            textAlign: TextAlign.start,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: isSmallScreen ? 10 : 16),
           ),
         ),
         const SizedBox(height: 8.0),
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.0),
-            border: Border.all(color: Colors.black54),
+            border: Border.all(color: Colors.green),
+
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
           child: DropdownButton<String>(
             isExpanded: true,
             value: value,
-            hint: Text('Select $label'),
+            hint: Text('Select $label',style: TextStyle(fontSize: isSmallScreen ? 12 : 14),),
             onChanged: onChanged,
             items: options.map<DropdownMenuItem<String>>((String value) {
               return DropdownMenuItem<String>(

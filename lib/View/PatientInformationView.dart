@@ -121,7 +121,11 @@ class PatientInformationView extends ViewModelWidget<PatientDataViewModel> {
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white),
                             ),
-                            Icon(Icons.arrow_circle_right_outlined,color: white,size: 15,)
+                            Icon(
+                              Icons.arrow_circle_right_outlined,
+                              color: white,
+                              size: 15,
+                            )
                           ],
                         ),
                       ),
@@ -133,171 +137,151 @@ class PatientInformationView extends ViewModelWidget<PatientDataViewModel> {
           ),
         ),
         CommonFunctions.blankSpace(height * 0.02, 0),
-        Container(
-          width: (width * 0.10).clamp(550, 1440),
-          height: 250,
-          decoration: ShapeDecoration(
-            color: Color(0x4C6AC54E),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15),
+        Padding(
+          padding: EdgeInsets.symmetric(
+              horizontal: width * 0.01, vertical: height * 0.02),
+          child: Container(
+            width: (width * 0.10).clamp(550, 1440),
+            height: 250,
+            decoration: ShapeDecoration(
+              color: Color(0x4C6AC54E),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
+              ),
             ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: (width * 0.8).clamp(200, 500),
-                height: 300,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Icon(Icons.person,size: 25,),
-                        CommonFunctions.blankSpace(0, 10),
-                        SizedBox(
-                          height: 30,
-                          child: Text(
-                            'Patient card',
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 26,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.02, vertical: height * 0.01),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Icon(Icons.person, size: 25),
+                      SizedBox(width: 10),
+                      Text(
+                        'Patient card',
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 26,
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w700,
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+                  child: Column(
+                    children: [
+                      // Name Field
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SizedBox(
-                                  width: width,
-                                  child: Text(
-                                    'Name',
-                                    style: TextStyle(
-                                      color: Color(0xFF69C44D),
-                                      fontSize: 16,
-                                      fontFamily: 'TT Hoves',
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: -0.16,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                CustomWhiteTextField(
-                                    textTheme,
-                                    TextEditingController(
-                                        text: patientDataViewModel.patientName),
-                                    "Enter patient name",
-                                    false,
-                                    Icons.supervised_user_circle,
-                                    patientDataViewModel.changePatientName)
-                              ],
+                          Text(
+                            'Name',
+                            style: TextStyle(
+                              color: black,
+                              fontSize: 16,
+                              fontFamily: 'TT Hoves',
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 2),
-                          Container(
-                            width: width,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SizedBox(
-                                  child: Text(
-                                    'Date of Birth',
-                                    style: TextStyle(
-                                      color: Color(0xFF69C44D),
-                                      fontSize: 16,
-                                      fontFamily: 'TT Hoves',
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: -0.16,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                ListenableBuilder(
-                                  listenable:
-                                      patientDataViewModel.dateOfBirthNotifier,
-                                  builder:
-                                      (BuildContext context, Widget? child) {
-                                    return TextField(
-                                      controller: TextEditingController(
-                                          text:
-                                              patientDataViewModel.dateOfBirth),
-                                      //_dobController,
-                                      decoration: InputDecoration(
-                                          prefixIcon: Icon(
-                                            Icons.calendar_today,
-                                            color: green,
-                                          ),
-                                          hintText: 'Select date of birth',
-                                          hintStyle: textTheme.bodySmall!
-                                              .copyWith(color: Colors.black),
-                                          fillColor: white,
-                                          filled: true,
-                                          border: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            borderSide:
-                                                BorderSide(color: Colors.white),
-                                          ),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            borderSide:
-                                                BorderSide(color: Colors.green),
-                                          ),
-                                          disabledBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            borderSide:
-                                                BorderSide(color: Colors.grey),
-                                          ),
-                                          enabledBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            borderSide:
-                                                BorderSide(color: Colors.green),
-                                          )),
-                                      readOnly: true,
-                                      onTap: () {
-                                        patientDataViewModel
-                                            .changePatientDateOfBirth(context);
-                                      },
-                                    );
-                                  },
-                                ),
-                              ],
+                          const SizedBox(height: 5),
+                          SizedBox(
+                            height: 50, // Altezza fissa per evitare overflow
+                            child: CustomWhiteTextField(
+                              textTheme,
+                              TextEditingController(
+                                text: patientDataViewModel.patientName,
+                              ),
+                              "Enter patient name",
+                              false,
+                              Icons.supervised_user_circle,
+                              patientDataViewModel.changePatientName,
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 15),
+                      // Date of Birth Field
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Date of Birth',
+                            style: TextStyle(
+                              color: black,
+                              fontSize: 16,
+                              fontFamily: 'TT Hoves',
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          SizedBox(
+                            height: 50, // Altezza fissa per il TextField
+                            child: ListenableBuilder(
+                              listenable: patientDataViewModel.dateOfBirthNotifier,
+                              builder: (BuildContext context, Widget? child) {
+                                return TextField(
+                                  controller: TextEditingController(
+                                    text: patientDataViewModel.dateOfBirth,
+                                  ),
+                                  decoration: InputDecoration(
+                                    prefixIcon: Icon(Icons.calendar_today, color: Colors.green),
+                                    hintText: 'Select date of birth',
+                                    hintStyle: textTheme.bodySmall!.copyWith(
+                                      color: Colors.black,
+                                    ),
+                                    fillColor: Colors.white,
+                                    filled: true,
+                                      border: OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(5),
+                                        borderSide: BorderSide(
+                                            color: Colors.white),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(5),
+                                        borderSide: BorderSide(
+                                            color: Colors.lightGreen),
+                                      ),
+                                      disabledBorder:
+                                      OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(5),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(5),
+                                        borderSide: BorderSide(
+                                            color: Colors.green),
+                                      ),
+                                  ),
+                                  readOnly: true,
+                                  onTap: () {
+                                    patientDataViewModel.changePatientDateOfBirth(context);
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
+
       ],
     );
   }
