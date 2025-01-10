@@ -156,7 +156,7 @@ class PatientInformationView extends ViewModelWidget<PatientDataViewModel> {
                   padding: EdgeInsets.symmetric(
                       horizontal: width * 0.02, vertical: height * 0.01),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.person, size: 25),
                       SizedBox(width: 10),
