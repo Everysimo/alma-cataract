@@ -1,0 +1,2 @@
+C:/Users/Everysimo/IdeaProjects/alma-cataract/android/app/.cxx/Debug/s6c6ka2x/x86/CMakeFiles/edit_cache.dir
+C:/Users/Everysimo/IdeaProjects/alma-cataract/android/app/.cxx/Debug/s6c6ka2x/x86/CMakeFiles/rebuild_cache.dir
